@@ -50,3 +50,13 @@ For a direct video file, use the base `embed-video` block with an `.mp4`, `.webm
 |----------------------------------------------|
 | ![Product demo preview](https://example.com/product-demo.jpg) | [Product demo](https://example.com/product-demo.mp4) |
 ```
+
+## Article list authoring
+
+Set the `parent` configuration row to the path whose direct child pages should be listed. The block reads `/query-index.json`, filters by each entry's `path`, and displays its `title`, `description`, and `image` when available:
+
+```text
+| article-list |
+|---------------|
+| parent | /articles |
+```
