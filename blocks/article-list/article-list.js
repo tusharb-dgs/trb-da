@@ -91,7 +91,8 @@ export default async function decorate(block) {
   }
 
   try {
-    const response = await fetch('/query-index.json');
+    const indexPath = parentPath === '/' ? '/query-index.json' : `${parentPath}/query-index.json`;
+    const response = await fetch(indexPath);
     if (!response.ok) {
       throw new Error(`Query index request failed with status ${response.status}.`);
     }
