@@ -1,7 +1,7 @@
 .feature-cards > ul {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 14px;
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -11,11 +11,15 @@
   min-width: 0;
 }
 
+.feature-cards > ul > .feature-cards-card {
+  width: calc(100% - 12px);
+}
+
 .feature-cards-link {
   position: relative;
   isolation: isolate;
   display: block;
-  min-height: 304px;
+  min-height: 324px;
   overflow: hidden;
   border-radius: 16px;
   background-color: #000;
@@ -72,7 +76,7 @@
   display: flex;
   box-sizing: border-box;
   flex-direction: column;
-  min-height: 304px;
+  min-height: 324px;
   padding: 12px;
 }
 
@@ -137,5 +141,168 @@
 @media (prefers-reduced-motion: reduce) {
   .feature-cards-image img {
     transition: none;
+  }
+}
+
+.section.feature-cards-case-study {
+  margin: 0;
+  padding: 40px 0;
+  background-color: #000;
+  color: #fff;
+}
+
+.feature-cards.casestudy .feature-cards-carousel {
+  display: grid;
+  grid-template-columns: minmax(135px, 0.8fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.feature-cards-carousel-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+}
+
+.feature-cards-carousel-heading {
+  max-width: 160px;
+  margin: 8px 0 0;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.feature-cards-carousel-navigation {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.feature-cards-carousel-navigation button {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: #f2f2f2;
+  color: #111;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feature-cards-carousel-navigation button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.feature-cards-carousel-navigation button:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+.feature-cards-carousel-viewport {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.feature-cards-carousel-viewport:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+.feature-cards-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-cards.casestudy .feature-cards-list {
+  display: grid;
+  grid-auto-columns: calc((100% - 60px) / 3);
+  grid-auto-flow: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-cards.casestudy .feature-cards-card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.feature-cards.casestudy .feature-cards-link,
+.feature-cards.casestudy .feature-cards-content {
+  min-height: 320px;
+}
+
+.feature-cards.casestudy .feature-cards-link {
+  border-radius: 12px;
+}
+
+.feature-cards.casestudy .feature-cards-content {
+  padding: 8px;
+}
+
+.feature-cards.casestudy .feature-cards-category,
+.feature-cards.casestudy .feature-cards-category p {
+  font-size: 9px;
+}
+
+.feature-cards.casestudy .feature-cards-title,
+.feature-cards.casestudy .feature-cards-title p {
+  font-size: 12px;
+}
+
+.feature-cards.casestudy .feature-cards-cta {
+  font-size: 10px;
+}
+
+.feature-cards.casestudy .feature-cards-card:first-child .feature-cards-image {
+  left: 0;
+}
+
+.feature-cards.casestudy .feature-cards-card:first-child .feature-cards-image::after {
+  display: block;
+}
+
+.feature-cards.casestudy .feature-cards-card:first-child .feature-cards-content {
+  width: 100%;
+  background-color: transparent;
+}
+
+@media (width <= 700px) {
+  .feature-cards.casestudy .feature-cards-carousel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .feature-cards-carousel-intro {
+    min-height: 0;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .feature-cards-carousel-heading {
+    max-width: none;
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .feature-cards.casestudy .feature-cards-list {
+    grid-auto-columns: minmax(180px, 65%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-cards-carousel-viewport {
+    scroll-behavior: auto;
   }
 }
