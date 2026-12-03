@@ -57,13 +57,23 @@ function createArticle(article, path) {
   heading.append(link);
   content.append(heading);
 
-  const description = typeof article.description === 'string'
-    ? article.description.trim()
-    : '';
-  if (description) {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = description;
-    content.append(paragraph);
+  const metadataFields = [
+    ['Published', article.datePublished],
+    ['Author', article.author],
+    ['Template', article.template],
+  ].filter(([, value]) => typeof value === 'string' && value.trim());
+
+  if (metadataFields.length) {
+    const metadata = document.createElement('dl');
+    metadata.className = 'article-list-metadata';
+    metadataFields.forEach(([label, value]) => {
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const detail = document.createElement('dd');
+      detail.textContent = value.trim();
+      metadata.append(term, detail);
+    });
+    content.append(metadata);
   }
 
   card.append(content);
