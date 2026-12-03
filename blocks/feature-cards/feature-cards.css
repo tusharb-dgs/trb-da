@@ -262,7 +262,12 @@
 }
 
 .feature-cards.casestudy .feature-cards-cta {
+  margin-top: 8px;
   font-size: 10px;
+}
+
+.feature-cards.casestudy .feature-cards-cta p {
+  margin-top: 0;
 }
 
 .feature-cards.casestudy .feature-cards-card:first-child .feature-cards-image {
