@@ -76,6 +76,12 @@
   margin: 12px 8px 0 0;
 }
 
+.hero-carousel-content a.button {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .hero-carousel-content a.button.primary {
   border-color: var(--background-color);
   background-color: var(--background-color);
@@ -83,7 +89,7 @@
 }
 
 .hero-carousel-content a.button.secondary {
-  border-color: var(--background-color);
+  border-color: #e31b23;
   color: var(--background-color);
 }
 

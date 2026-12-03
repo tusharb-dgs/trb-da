@@ -26,6 +26,19 @@ export default function decorate(block) {
       content.append(...cell.childNodes);
     });
 
+    [...content.querySelectorAll('a[href]')].slice(0, 2).forEach((cta, ctaIndex) => {
+      cta.classList.add('button', ctaIndex === 0 ? 'primary' : 'secondary');
+      const wrapper = cta.closest('p');
+      if (wrapper) {
+        wrapper.classList.add('button-wrapper');
+      } else {
+        const buttonWrapper = document.createElement('p');
+        buttonWrapper.className = 'button-wrapper';
+        cta.before(buttonWrapper);
+        buttonWrapper.append(cta);
+      }
+    });
+
     slide.append(content);
     slides.append(slide);
   });
