@@ -32,3 +32,21 @@ npm run lint
 1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
 1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
 1. Open the `trb-da` directory in your favorite IDE and start coding :)
+
+## Video embed authoring
+
+Create an `embed-video (youtube)` block table with one content row. Put the thumbnail image in the first cell and link the YouTube URL in the second cell:
+
+```text
+| embed-video (youtube) |
+|----------------------------------------------|
+| ![Product demo preview](https://example.com/product-demo.jpg) | [Product demo](https://www.youtube.com/watch?v=VIDEO_ID) |
+```
+
+For a direct video file, use the base `embed-video` block with an `.mp4`, `.webm`, or `.ogg` URL:
+
+```text
+| embed-video |
+|----------------------------------------------|
+| ![Product demo preview](https://example.com/product-demo.jpg) | [Product demo](https://example.com/product-demo.mp4) |
+```
