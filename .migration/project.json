@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "trb-da": {
+      "previewOrg": "tusharb-dgs",
+      "previewSite": "trb-da",
+      "contentHostUrl": "https://content.da.live/tusharb-dgs/trb-da/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}
