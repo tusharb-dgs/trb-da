@@ -34,8 +34,20 @@
   margin: 0;
 }
 
-.article-list-content p {
+.article-list-metadata {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 8px;
   margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+
+.article-list-metadata dt {
+  font-weight: 600;
+}
+
+.article-list-metadata dd {
+  margin: 0;
 }
 
 .article-list-empty,
